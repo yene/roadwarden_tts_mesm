@@ -1,0 +1,27 @@
+[project]
+name = "mesm-tts-service"
+version = "0.1.0"
+description = "HTTP text-to-speech service: JSON in, WAV out"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "en-core-web-sm",
+    "espeakng-loader>=0.2.4",
+    "fastapi>=0.168.4",
+    "huggingface-hub>=2.8.0",
+    "misaki==0.9.4",
+    "num2words>=0.5.14",
+    "numpy>=2.4.6",
+    "onnxruntime>=1.32.0",
+    "phonemizer-fork>=3.3.2",
+    "spacy>=3.8.21",
+    "uvicorn>=0.58.0",
+]
+
+[tool.uv.sources]
+en-core-web-sm = { url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl" }
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+]
